@@ -139,3 +139,7 @@ h1{font-size:36px;margin:50px 0 46px}
 }
 .ki{display:inline-flex;color:#333}.ki svg{width:20px;height:20px}
 .kind{align-items:center}
+.ico{border-radius:8px!important;width:32px;height:32px}
+.ben{gap:10px}.ben li{gap:12px}
+.card.addon{align-items:center;justify-content:flex-start;text-align:center;min-height:140px;padding:26px 10px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card.addon h3{font-size:22px;line-height:1.1;color:#333;font-weight:500;letter-spacing:.5px}

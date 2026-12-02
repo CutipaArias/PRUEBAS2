@@ -20,11 +20,13 @@ const PLANS=[
   PLANS.push({k,i:ic,t:tv?'tv':undefined,p:Math.round(p),then:Math.round(p*1.4),s,m,after:af,rec:0,top:top++,
    ben:tv?[B('L1 Max','Lo mejor del fútbol nacional','L'),B('Universal','Incluido en Claro Video','U'),B('TV+',(80+s/20|0)+' canales','C')]:[B('Universal','Incluido en Claro Video','U'),B('Claro Video','Disfruta tus películas y series favoritas','C'),B('Claro Club','Descuentos, sorteos, cupones y más','C')]});}
 })();
+PLANS.length=26;PLANS.push({addon:1,a1:'MIMARCA',a2:'Fútbol Max',top:97,p:0},{addon:1,a1:'MIMARCA',a2:'Paquete Universal',top:98,p:0});
 const $=s=>document.querySelector(s);
 let shown=8,F={tipo:[],vel:[],camp:['full']},maxP=339;
 const IC={'🌐':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>','📺':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'};
 const COL={U:'#8a8fd8',C:'#da291c',L:'#e8354a',H:'#5b2ad1'};
 function card(p){
+  if(p.addon)return `<article class="card addon"><h3>${p.a1}<br>${p.a2}</h3></article>`;
   return `<article class="card${p.rec?' rec':''}">
   ${p.rec?'<span class="recbadge">★ PLAN RECOMENDADO</span>':''}
   <div class="top"><div class="kind"><span class="ki">${IC[p.i]||p.i}</span>${p.k}</div>
@@ -40,11 +42,13 @@ function card(p){
   <a class="call" href="#">Te llamamos</a></article>`;
 }
 function render(){
-  let l=PLANS.filter(p=>(!F.tipo.length||F.tipo.includes(p.t?'tv':'int'))&&(!F.vel.length||F.vel.includes(String(p.s)))&&(!F.camp.length||p.full!==false)&&p.p<=maxP);
+  let l=PLANS.filter(p=>p.addon?(!F.tipo.length&&!F.vel.length):(!F.tipo.length||F.tipo.includes(p.t?'tv':'int'))&&(!F.vel.length||F.vel.includes(String(p.s)))&&(!F.camp.length||p.full!==false)&&p.p<=maxP);
+  l.sort((a,b)=>(a.addon?1:0)-(b.addon?1:0));
   const s=$('#sort').value;
   if(s==='asc')l.sort((a,b)=>a.p-b.p);
   if(s==='desc')l.sort((a,b)=>b.p-a.p);
   if(s==='top')l.sort((a,b)=>a.top-b.top);
+  l.sort((a,b)=>(a.addon?1:0)-(b.addon?1:0));
   $('#n').textContent=l.length;
   $('#grid').innerHTML=l.slice(0,shown).map(card).join('');
   $('#more').parentElement.style.display=shown>=l.length?'none':'';
