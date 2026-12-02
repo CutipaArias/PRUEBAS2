@@ -208,3 +208,4 @@ h1{font-weight:700}
  .ben b{font-size:13px}.ben small{font-size:11px}
 }
 @media(min-width:701px) and (max-width:1150px){.full{font-size:12px;padding:10px 6px}.full span{white-space:nowrap}.full i{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

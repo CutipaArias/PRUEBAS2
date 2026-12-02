@@ -19,8 +19,8 @@
   <div class="wrap head-in">
     <a class="logo" href="#">Mi<b>Marca</b></a><nav class="menu"><a href="servicios.html">Servicios ▾</a><a href="#">Tienda ▾</a><a href="#">¿Necesitas ayuda? ▾</a></nav>
     <div class="head-r">
-      <span class="srch"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span class="cart"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11l2-8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><i>0</i></span>
-      <a href="#" class="acct"><span class="uic"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="at">Mi cuenta</span><span class="ai"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></a><span class="burger"><svg class="svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+      <span class="srch" role="button" aria-label="Buscar" tabindex="0"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span class="cart" role="button" aria-label="Carrito" tabindex="0"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11l2-8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><i>0</i></span>
+      <a href="#" class="acct"><span class="uic"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="at">Mi cuenta</span><span class="ai"><svg class="svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></a><span class="burger" role="button" aria-label="Menú" tabindex="0"><svg class="svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
     </div>
   </div>
 </header>
@@ -40,8 +40,8 @@
     </label>
   </div>
   <div class="scrim" id="scrim" hidden></div>
-  <aside class="drawer" id="panel" hidden>
-    <button class="close" id="closeF">✕ Cerrar</button>
+  <aside class="drawer" id="panel" role="dialog" aria-label="Filtros" hidden>
+    <button class="close" id="closeF" aria-label="Cerrar filtros">✕ Cerrar</button>
     <div class="applied"><b>Filtros aplicados (<span id="fa">0</span>):</b><a href="#" id="clear">Limpiar Filtros</a></div>
     <section class="fs"><h3>Precio</h3>
       <div class="rng"><span>S/ <b id="pmin">0.00</b></span><span>S/ <b id="pmaxl">339.00</b></span></div>
