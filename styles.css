@@ -137,3 +137,5 @@ h1{font-size:36px;margin:50px 0 46px}
  .topbar a.on+a{display:block!important;box-shadow:inset 0 4px 0 #ffd100;padding:0 36px;font-weight:700}
  .topbar a.on+a::after{content:" ▾";font-size:9px}
 }
+.ki{display:inline-flex;color:#333}.ki svg{width:20px;height:20px}
+.kind{align-items:center}
