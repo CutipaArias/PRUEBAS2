@@ -68,6 +68,9 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.card .btn');i
   const c=document.querySelector('.cart i');c.textContent=+c.textContent+1;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),250);
   b.classList.add('added');b.textContent='Agregado ✓';setTimeout(()=>{b.classList.remove('added');b.textContent='Elegir Plan'},1500)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#panel').hidden)open(false)});
+const updApply=()=>{const n=document.querySelectorAll('#panel input[type=checkbox]:checked').length+(+$('#pr').value<339?1:0);$('#apply').textContent='Aplicar filtros'+(n?' ('+n+')':'');$('#fa').textContent=n};
+$('#panel').addEventListener('change',updApply);$('#pr').addEventListener('input',updApply);$('#clear').addEventListener('click',()=>setTimeout(updApply));
+updApply();
 $('#sort').onchange=render;
 $('#more').onclick=()=>{shown+=4;render()};
 document.querySelectorAll('#panel input[type=checkbox]').forEach(x=>{
