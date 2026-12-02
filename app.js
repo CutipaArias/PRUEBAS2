@@ -41,7 +41,7 @@ function card(p){
    <div class="after">Luego ${p.after} Mbps</div>
    <div class="full"><span>${p.s} Mbps con <b>Full</b> <b class="r">Claro</b></span><i>ⓘ</i></div></div>
   <ul class="ben">${p.ben.map(b=>`<li><span class="ico i${b.c}">${LG[b.c](b)}</span><div><b>${b.n}</b><small>${b.d}</small></div></li>`).join('')}</ul>
-  <a class="det" href="#" data-det>Ver detalle del plan <i>⌄</i></a><div class="detbody" hidden><b>Velocidad de Internet</b><span>Hasta ${p.after}Mbps</span></div>
+  <a class="det" href="#" data-det>Ver detalle del plan <i>⌄</i></a><div class="detbody" hidden><b>Velocidad de Internet</b><span>Hasta ${p.after}Mbps</span>${p.t?`<b>2 Decos incluidos</b><span>Incluye 1 gratis</span><b>${p.k.replace("Fibra Óptica + ","MiMarca ")}</b><span>${(p.ben.find(x=>x.n.startsWith("TV"))||{d:"105 canales"}).d.toLowerCase()}</span>`:""}</div>
   <button class="btn">Elegir Plan</button>
   <a class="call" href="#">Te llamamos</a></article>`;
 }
