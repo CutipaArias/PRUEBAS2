@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internet y cable | Paquetes Hogar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">
+  <nav class="wrap">
+    <a href="#">Personas</a><a href="#" class="on">Hogar</a><a href="#">Empresas</a>
+    <a href="#" class="loc">Ingresar mi ubicación</a>
+  </nav>
+</div>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="#">Mi<b>Marca</b></a>
+    <div class="head-r">
+      <span class="cart">🛒<i>0</i></span>
+      <a href="#" class="acct">Mi cuenta</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="#">personas</a><a href="#" class="cur">hogar</a></p>
+  <h1>Bono de hasta 1000 mbps</h1>
+  <div class="toolbar">
+    <span class="count"><span id="n">0</span> Productos</span>
+    <button class="filt" id="filtBtn"><span class="badge" id="fcount">1</span>Filtros ⚙</button>
+    <label class="sort">Ordenar por:
+      <select id="sort">
+        <option value="rec">Recomendados</option>
+        <option value="top">Más vendidos</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+      </select>
+    </label>
+  </div>
+  <aside class="panel" id="panel" hidden>
+    <h3>Filtros</h3>
+    <label>Tipo
+      <select id="fType"><option value="">Todos</option><option>Internet</option><option>Internet + TV</option><option>Internet + TV + Línea</option></select>
+    </label>
+    <label>Velocidad mínima
+      <select id="fSpeed"><option value="0">Cualquiera</option><option>100</option><option>300</option><option>500</option><option>1000</option></select>
+    </label>
+    <button class="btn" id="apply">Aplicar</button>
+  </aside>
+  <section class="grid" id="grid"></section>
+  <div class="more"><button class="btn" id="more">Ver más</button></div>
+  <p class="wa">¿Dudas? <a href="https://wa.me/51000000000">Escríbenos por WhatsApp</a></p>
+</main>
+<footer><div class="wrap">© Proyecto personal educativo · no publicado</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
