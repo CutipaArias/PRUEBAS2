@@ -61,3 +61,4 @@
 .opt p{color:#3c3c3c}
 .hero-t h1{font-weight:600}
 .faq summary{font-weight:500}
+@media(max-width:900px){.hero{align-items:flex-start;justify-content:center;gap:26px;padding:36px 20px}.hero-t{max-width:none;text-align:left}.hero-t h1{margin-top:0}.reg{margin-bottom:-18px}}
