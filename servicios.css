@@ -30,3 +30,11 @@
 .whyg b{font-size:44px;font-weight:400}.whyg h4{margin:8px 0;font-size:20px;color:#444}
 .faq{max-width:900px;margin:0 auto}.faq details{border-bottom:1px solid #ddd;padding:18px 0}.faq summary{font-size:19px;color:#333;cursor:pointer}.faq p{color:#555}
 @media(max-width:900px){.opt:last-child{grid-column:auto}.whyg{grid-template-columns:1fr 1fr}}
+.bands{display:grid;gap:26px;margin:50px 0}
+.band{border-radius:22px;padding:36px 48px;display:flex;justify-content:space-between;align-items:center;color:#fff;min-height:220px}
+.band h2{margin:0 0 10px;font-size:30px;max-width:640px}.band p{margin:0 0 20px;font-size:18px;max-width:560px}
+.band i{font-style:normal;font-size:96px}
+.band .btn{display:inline-block;background:#fff;color:var(--red);box-shadow:none;padding:12px 36px}
+.b1{background:linear-gradient(100deg,#da291c,#8f1a13)}.b2{background:linear-gradient(100deg,#2b2b2b,#5a1410)}
+.b3{background:linear-gradient(100deg,#0b6f78,#0e9aa7)}.b3 .btn{color:#0b6f78}.b4{background:linear-gradient(100deg,#c8352b,#ff8a3d)}
+@media(max-width:700px){.band{flex-direction:column;align-items:flex-start;padding:26px}.band i{display:none}.band h2{font-size:23px}}
