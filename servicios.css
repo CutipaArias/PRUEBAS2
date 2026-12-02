@@ -56,3 +56,8 @@
 @media(max-width:1180px){.art{display:none}}
 .opt{transition:box-shadow .2s,transform .2s}.opt:hover{box-shadow:0 10px 26px rgba(0,0,0,.18);transform:translateY(-3px)}
 .band .btn:hover{opacity:.9}
+.q{font-size:36px;font-weight:600;color:#3c3c3c}
+.opt h3{font-size:24px;font-weight:600;color:#3c3c3c}
+.opt p{color:#3c3c3c}
+.hero-t h1{font-weight:600}
+.faq summary{font-weight:500}
