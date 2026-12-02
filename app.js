@@ -30,7 +30,7 @@ C:b=>`<svg viewBox="0 0 32 32"><text x="16" y="15" font-size="8" font-weight="80
 H:()=>'<svg viewBox="0 0 32 32"><text x="16" y="14" font-size="8" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">HBO</text><text x="16" y="24" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">max</text></svg>'};
 const COL={U:'#8a8fd8',C:'#da291c',L:'#e8354a',H:'#5b2ad1'};
 function card(p){
-  if(p.addon)return `<article class="card addon"><h3>${p.a1}<br>${p.a2}</h3></article>`;
+  if(p.addon)return `<article class="card addon"><h3>${p.a1}<br>${p.a2}</h3><button class="btn ghost">Lo quiero</button></article>`;
   return `<article class="card${p.rec?' rec':''}">
   ${p.rec?'<span class="recbadge">★ PLAN RECOMENDADO</span>':''}
   <div class="top"><div class="kind"><span class="ki">${IC[p.i]||p.i}</span>${p.k}</div>
@@ -55,7 +55,7 @@ function render(){
   l.sort((a,b)=>(a.addon?1:0)-(b.addon?1:0));
   $('#n').textContent=l.length;
   $('#grid').innerHTML=l.slice(0,shown).map(card).join('');
-  $('#more').parentElement.style.display=shown>=l.length?'none':'';
+  $('#more').parentElement.style.display=shown>=l.length?'none':'';$('#toTop').hidden=shown<l.length;
   const c=F.tipo.length+F.vel.length+F.camp.length+F.marca.length+(maxP<339?1:0);$('#fcount').textContent=c;$('#fcount').style.display=c?'':'none';$('#fa').textContent=c;
 }
 const open=v=>{$('#panel').hidden=!v;$('#scrim').hidden=!v;document.body.classList.toggle('lock',v)};

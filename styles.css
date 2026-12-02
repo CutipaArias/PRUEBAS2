@@ -149,3 +149,12 @@ h1{font-size:36px;margin:50px 0 46px}
 .cart i{transition:transform .2s}.cart i.pop{transform:scale(1.4)}
 .ico{padding:2px}.ico svg{width:100%;height:100%}
 .iU{background:#efeaf8!important}.iL{background:#e8354a!important}.iC{background:#fff!important;border:1px solid #eee}.iH{background:#5b2ad1!important}
+.foot .cols{grid-template-columns:repeat(5,auto);justify-content:space-between;padding-left:77px;padding-right:77px}
+.dots i{font-style:normal;color:#fff;text-align:center;line-height:28px;font-size:14px;width:32px;height:32px;line-height:32px}
+.foot .soc{gap:30px}
+.tel{display:flex;gap:30px;align-items:center;background:#3a3a3a;border-radius:8px;padding:10px 20px;font-size:12px;color:#ddd}.tel b{font-size:18px;color:#fff}
+.legal .lg{display:flex;justify-content:space-between;gap:30px;align-items:center}.legal a{color:#ccc;text-decoration:underline;display:inline}.legal nav{font-size:13px;text-align:right;line-height:2}
+.top-link{text-align:center;margin:10px 0 30px}.top-link a{font-weight:700;text-decoration:underline;color:#000}
+.card.addon .btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none;margin:auto 0 24px;padding:9px 40px;font-size:15px}
+@media(max-width:1000px){.foot .cols{grid-template-columns:1fr 1fr;padding-left:20px;padding-right:20px}.foot .soc{flex-wrap:wrap}.legal .lg{flex-direction:column;align-items:flex-start}.legal nav{text-align:left}}
+.card.addon{align-self:start;min-height:180px}.top-link{margin:34px 0 20px}
