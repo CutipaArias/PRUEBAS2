@@ -21,7 +21,7 @@ const PLANS=[
    ben:tv?[B('L1 Max','Lo mejor del fútbol nacional','L'),B('Universal','Incluido en Claro Video','U'),B('TV+',(80+s/20|0)+' canales','C')]:[B('Universal','Incluido en Claro Video','U'),B('Claro Video','Disfruta tus películas y series favoritas','C'),B('Claro Club','Descuentos, sorteos, cupones y más','C')]});}
 })();
 const $=s=>document.querySelector(s);
-let shown=8,F={tipo:[],vel:[],camp:[]},maxP=339;
+let shown=8,F={tipo:[],vel:[],camp:['full']},maxP=339;
 const IC={'🌐':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>','📺':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'};
 const COL={U:'#8a8fd8',C:'#da291c',L:'#e8354a',H:'#5b2ad1'};
 function card(p){
@@ -48,7 +48,7 @@ function render(){
   $('#n').textContent=l.length;
   $('#grid').innerHTML=l.slice(0,shown).map(card).join('');
   $('#more').parentElement.style.display=shown>=l.length?'none':'';
-  const c=F.tipo.length+F.vel.length+F.camp.length+(maxP<339?1:0);$('#fcount').textContent=c||1;$('#fa').textContent=c;
+  const c=F.tipo.length+F.vel.length+F.camp.length+(maxP<339?1:0);$('#fcount').textContent=c;$('#fcount').style.display=c?'':'none';$('#fa').textContent=c;
 }
 const open=v=>{$('#panel').hidden=!v;$('#scrim').hidden=!v;document.body.classList.toggle('lock',v)};
 $('#filtBtn').onclick=()=>open(true);$('#closeF').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
