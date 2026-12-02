@@ -42,3 +42,9 @@
 .art{position:absolute;left:30%;bottom:-6px;width:min(340px,30%);height:auto;pointer-events:none}
 .hero-t,.hero-o{position:relative;z-index:1}
 @media(max-width:900px){.art{display:none}}
+.wrap{max-width:1280px;padding:0 20px}
+.topbar nav{padding-left:0}
+.hero-t{max-width:400px}
+.art{left:34%;width:250px;bottom:-4px}
+.opts{padding:0 20px}
+@media(max-width:900px){.opts{padding:0}}
