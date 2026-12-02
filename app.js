@@ -57,4 +57,9 @@ $('#apply').onclick=()=>{F={tipo:[],vel:[],camp:[]};document.querySelectorAll('#
 $('#grid').onclick=e=>{const a=e.target.closest('[data-det]');if(!a)return;e.preventDefault();const d=a.nextElementSibling;d.hidden=!d.hidden;a.classList.toggle('openn',!d.hidden)};
 $('#sort').onchange=render;
 $('#more').onclick=()=>{shown+=4;render()};
+document.querySelectorAll('#panel input[type=checkbox]').forEach(x=>{
+  const k=x.dataset.k,v=x.value;
+  const n=PLANS.filter(p=>k==='tipo'?(p.t?'tv':'int')===v:k==='vel'?String(p.s)===v:p.full!==false).length;
+  const l=x.parentElement;l.lastChild.textContent=l.lastChild.textContent.replace(/\(\d+\)/,'('+n+')');
+});
 render();
