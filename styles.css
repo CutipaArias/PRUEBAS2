@@ -210,3 +210,4 @@ h1{font-weight:700}
 @media(min-width:701px) and (max-width:1150px){.full{font-size:12px;padding:10px 6px}.full span{white-space:nowrap}.full i{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:700px){.toolbar{gap:10px}.sort{min-width:0;flex:1;max-width:200px}.sort select{width:100%;min-width:0;padding-right:36px}.filt{flex:none}}
+@media(max-width:700px){.sort{font-size:0;gap:0}.sort select{font-size:15px}}
