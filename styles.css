@@ -180,3 +180,13 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .full{margin-top:6px}
 .ben{margin-top:18px;gap:16px}
 .det{margin:18px 24px 16px}
+.topbar a{font-size:14px;font-weight:700;padding:0 18px}.topbar nav{padding-left:75px;gap:30px}
+.topbar .loc{font-weight:500;padding-right:0}
+.menu a{font-size:18px;font-weight:500}.menu{gap:44px}
+.acct{font-size:16px}
+h1{font-weight:700}
+.count{font-size:18px;font-weight:500;color:#6c6c6c}
+.sort{font-size:16px}
+.more .btn{font-size:16px;padding:11px 56px}
+@media(max-width:700px){.topbar nav{padding-left:0}.topbar a{padding:0 12px}.menu{display:none}}
+@media(max-width:700px){.topbar nav{padding-left:0}}
