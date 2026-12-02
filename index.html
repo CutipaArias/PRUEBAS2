@@ -15,15 +15,15 @@
 </div>
 <header class="head">
   <div class="wrap head-in">
-    <a class="logo" href="#">Mi<b>Marca</b></a>
+    <a class="logo" href="#">Mi<b>Marca</b></a><nav class="menu"><a href="#">Servicios ▾</a><a href="#">Tienda ▾</a><a href="#">¿Necesitas ayuda? ▾</a></nav>
     <div class="head-r">
-      <span class="cart">🛒<i>0</i></span>
+      <span class="srch">🔍</span><span class="cart">🛒<i>0</i></span>
       <a href="#" class="acct">Mi cuenta</a>
     </div>
   </div>
 </header>
 <main class="wrap">
-  <p class="crumbs"><a href="#">personas</a><a href="#" class="cur">hogar</a></p>
+  <p class="crumbs"><a href="#">Inicio</a><a href="#">Personas</a><a href="#" class="cur">hogar</a></p>
   <h1>Bono de hasta 1000 mbps</h1>
   <div class="toolbar">
     <span class="count"><span id="n">0</span> Productos</span>
@@ -40,10 +40,10 @@
   <aside class="panel" id="panel" hidden>
     <h3>Filtros</h3>
     <label>Tipo
-      <select id="fType"><option value="">Todos</option><option>Internet</option><option>Internet + TV</option><option>Internet + TV + Línea</option></select>
+      <select id="fType"><option value="">Todos</option><option value="int">Solo Internet</option><option value="tv">Internet + TV</option></select>
     </label>
     <label>Velocidad mínima
-      <select id="fSpeed"><option value="0">Cualquiera</option><option>100</option><option>300</option><option>500</option><option>1000</option></select>
+      <select id="fSpeed"><option value="0">Cualquiera</option><option>400</option><option>1000</option></select>
     </label>
     <button class="btn" id="apply">Aplicar</button>
   </aside>

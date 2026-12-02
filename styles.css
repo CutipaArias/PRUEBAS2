@@ -41,3 +41,30 @@ h1{font-size:34px;margin:8px 0 22px;color:#000;font-weight:800}
 .wa{text-align:center}.wa a{color:var(--red);text-decoration:underline}
 footer{background:var(--bg);padding:28px 0;color:var(--mut);font-size:13px;margin-top:40px}
 @media(max-width:700px){.toolbar{flex-wrap:wrap}.sort{margin-left:0}.head-r{gap:20px}.topbar a{padding:0 12px}}
+.menu{display:flex;gap:42px;margin-left:40px;margin-right:auto;font-weight:500}
+.srch{margin-right:-20px}
+.crumbs a+a::before{content:"›";margin-right:20px;color:#999}
+.wrap{max-width:1380px}
+.grid{grid-template-columns:repeat(4,1fr);gap:26px;align-items:stretch}
+.card{border:1px solid #eee;border-radius:20px;padding:0 0 18px;gap:0;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.06);overflow:visible}
+.card.rec{border:1.5px solid var(--red)}
+.recbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:12px;padding:3px 12px;white-space:nowrap}
+.card .top{background:linear-gradient(#e3e8f7,#fff);border-radius:20px 20px 0 0;padding:20px 18px 10px}
+.kind{font-size:14px;color:#444;display:flex;gap:8px;margin-bottom:10px}
+.card .price{font-size:30px;font-weight:700;margin:0;color:#222}
+.then{font-size:12px;color:#555;min-height:18px;margin:4px 0 10px}
+.card hr{border:0;border-top:1px solid #ddd;margin:8px 0}
+.lbl{font-size:12px;color:#555;margin-top:12px}
+.spd{font-size:21px;font-weight:700;color:#222}.spd small{font-size:13px}
+.after{font-size:12px;color:#555;margin-bottom:12px}
+.full{background:#fff;border:1px solid #e4e4e4;border-radius:8px;padding:11px 10px;font-size:13px;border-left:3px solid var(--red);display:flex;justify-content:space-between}
+.full b.r{color:var(--red)}
+.ben{list-style:none;padding:0 18px;margin:12px 0 auto;display:grid;gap:12px}
+.ben li{display:flex;gap:10px;align-items:center}
+.ico{width:26px;height:26px;border-radius:7px;flex:none}
+.ben small{display:block;font-size:10px;color:#555}.ben b{font-size:12px}
+.det{color:var(--teal);font-size:12px;font-weight:700;margin:14px 18px;display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:12px}
+.card .btn{margin:0 18px}
+.call{text-align:center;color:var(--teal);text-decoration:underline;font-size:13px;margin-top:14px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.menu{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
