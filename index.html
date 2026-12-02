@@ -37,21 +37,40 @@
       </select>
     </label>
   </div>
-  <aside class="panel" id="panel" hidden>
-    <h3>Filtros</h3>
-    <label>Tipo
-      <select id="fType"><option value="">Todos</option><option value="int">Solo Internet</option><option value="tv">Internet + TV</option></select>
-    </label>
-    <label>Velocidad mínima
-      <select id="fSpeed"><option value="0">Cualquiera</option><option>400</option><option>1000</option></select>
-    </label>
-    <button class="btn" id="apply">Aplicar</button>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="panel" hidden>
+    <button class="close" id="closeF">✕ Cerrar</button>
+    <div class="applied"><b>Filtros aplicados (<span id="fa">0</span>):</b><a href="#" id="clear">Limpiar Filtros</a></div>
+    <section class="fs"><h3>Precio</h3>
+      <div class="rng"><span>S/ <b id="pmin">0.00</b></span><span>S/ <b id="pmaxl">339.00</b></span></div>
+      <input type="range" id="pr" min="0" max="339" value="339">
+      <div class="de"><label>De <input id="pfrom" value="0.00" readonly></label><label>A <input id="pto" value="339.00" readonly></label></div>
+    </section>
+    <section class="fs"><h3>Tipo de Filtro</h3>
+      <details open><summary>Campaña</summary><label><input type="checkbox" data-k="camp" value="full"> Full Hogar (4)</label></details>
+      <details open><summary>Servicio</summary>
+        <label><input type="checkbox" data-k="tipo" value="int"> Solo Internet (4)</label>
+        <label><input type="checkbox" data-k="tipo" value="tv"> Internet + TV (4)</label></details>
+      <details open><summary>Velocidad</summary>
+        <label><input type="checkbox" data-k="vel" value="400"> 400 Mbps (2)</label>
+        <label><input type="checkbox" data-k="vel" value="1000"> 1000 Mbps (6)</label></details>
+    </section>
+    <div class="apply"><button class="btn" id="apply">Aplicar filtros</button></div>
   </aside>
   <section class="grid" id="grid"></section>
   <div class="more"><button class="btn" id="more">Ver más</button></div>
   <p class="wa">¿Dudas? <a href="https://wa.me/51000000000">Escríbenos por WhatsApp</a></p>
 </main>
-<footer><div class="wrap">© Proyecto personal educativo · no publicado</div></footer>
+<footer class="foot">
+  <div class="wrap cols">
+    <div><h4>Para el hogar</h4><a href="#">Internet</a><a href="#">Cable</a><a href="#">Línea fija</a><a href="#">Planes Full</a></div>
+    <div><h4>Servicios</h4><a href="#">Internet fibra</a><a href="#">TV por cable</a><a href="#">Streaming</a></div>
+    <div><h4>Ayuda</h4><a href="#">Preguntas frecuentes</a><a href="#">Contacto</a><a href="https://wa.me/51000000000">WhatsApp</a></div>
+    <div><h4>Mi cuenta</h4><a href="#">Ingresar</a><a href="#">Mis pedidos</a></div>
+  </div>
+  <div class="wrap soc"><b class="logo">Mi<span>Marca</span></b><span class="dots"><i></i><i></i><i></i><i></i></span></div>
+  <div class="legal"><div class="wrap">© Proyecto personal educativo · no publicado · Términos · Privacidad</div></div>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>
