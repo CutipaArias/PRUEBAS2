@@ -38,3 +38,4 @@
 .b1{background:linear-gradient(100deg,#da291c,#8f1a13)}.b2{background:linear-gradient(100deg,#2b2b2b,#5a1410)}
 .b3{background:linear-gradient(100deg,#0b6f78,#0e9aa7)}.b3 .btn{color:#0b6f78}.b4{background:linear-gradient(100deg,#c8352b,#ff8a3d)}
 @media(max-width:700px){.band{flex-direction:column;align-items:flex-start;padding:26px}.band i{display:none}.band h2{font-size:23px}}
+.oi{width:64px;height:64px;display:block}.opt i{display:flex;font-size:0}
