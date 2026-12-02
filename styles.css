@@ -103,3 +103,4 @@ summary{list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border:solid #333;border-width:0 2px 2px 0;transform:rotate(-135deg);margin:6px 4px 0}
 details:not([open]) summary::after{transform:rotate(45deg);margin-top:2px}
+.ico{display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;border-radius:50%}

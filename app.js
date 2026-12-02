@@ -13,6 +13,13 @@ const PLANS=[
  {k:'Fibra Óptica + TV Básico',i:'📺',t:'tv',p:99,then:140,s:400,m:6,after:300,rec:0,top:11,ben:[B('Universal','Incluido en Claro Video','U'),B('TV+','80 canales','C')]},
  {k:'Fibra Óptica + TV Superior Pro',i:'📺',t:'tv',p:149,then:225,s:1000,m:12,after:850,rec:0,top:12,ben:[B('L1 Max','Lo mejor del fútbol nacional','L'),B('HBO','Con acceso HBO Max','H'),B('TV+','135 canales','C')]},
 ];
+
+(function(){const T=[['Internet Fibra Óptica','🌐',0],['Fibra Óptica + TV Estándar Pro','📺',1],['Fibra Óptica + TV Superior Pro','📺',1],['Internet Fibra Óptica Plus','🌐',0]];
+ const S=[[200,6,150],[400,6,200],[600,12,400],[1000,12,600]];let i=0,top=13;
+ for(const [k,ic,tv] of T)for(const [s,m,af] of S){if(i++%1)continue;const base=tv?95:55;const p=base+s/20+(tv?15:0);
+  PLANS.push({k,i:ic,t:tv?'tv':undefined,p:Math.round(p),then:Math.round(p*1.4),s,m,after:af,rec:0,top:top++,
+   ben:tv?[B('L1 Max','Lo mejor del fútbol nacional','L'),B('Universal','Incluido en Claro Video','U'),B('TV+',(80+s/20|0)+' canales','C')]:[B('Universal','Incluido en Claro Video','U'),B('Claro Video','Disfruta tus películas y series favoritas','C'),B('Claro Club','Descuentos, sorteos, cupones y más','C')]});}
+})();
 const $=s=>document.querySelector(s);
 let shown=8,F={tipo:[],vel:[],camp:[]},maxP=339;
 const COL={U:'#8a8fd8',C:'#da291c',L:'#e8354a',H:'#5b2ad1'};
@@ -26,7 +33,7 @@ function card(p){
    <div class="spd">${p.s} MBPS<small> x ${p.m} MESES</small></div>
    <div class="after">Luego ${p.after} Mbps</div>
    <div class="full"><span>${p.s} Mbps con <b>Full</b> <b class="r">Claro</b></span><i>ⓘ</i></div></div>
-  <ul class="ben">${p.ben.map(b=>`<li><span class="ico" style="background:${COL[b.c]}"></span><div><b>${b.n}</b><small>${b.d}</small></div></li>`).join('')}</ul>
+  <ul class="ben">${p.ben.map(b=>`<li><span class="ico" style="background:${COL[b.c]}">${b.n[0]}</span><div><b>${b.n}</b><small>${b.d}</small></div></li>`).join('')}</ul>
   <a class="det" href="#" data-det>Ver detalle del plan <i>⌄</i></a><div class="detbody" hidden><b>Velocidad de Internet</b><span>Hasta ${p.after}Mbps</span></div>
   <button class="btn">Elegir Plan</button>
   <a class="call" href="#">Te llamamos</a></article>`;
@@ -37,7 +44,7 @@ function render(){
   if(s==='asc')l.sort((a,b)=>a.p-b.p);
   if(s==='desc')l.sort((a,b)=>b.p-a.p);
   if(s==='top')l.sort((a,b)=>a.top-b.top);
-  $('#n').textContent=Math.round(l.length*28/PLANS.length);
+  $('#n').textContent=l.length;
   $('#grid').innerHTML=l.slice(0,shown).map(card).join('');
   $('#more').parentElement.style.display=shown>=l.length?'none':'';
   const c=F.tipo.length+F.vel.length+F.camp.length+(maxP<339?1:0);$('#fcount').textContent=c||1;$('#fa').textContent=c;
