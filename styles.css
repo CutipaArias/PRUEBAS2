@@ -174,3 +174,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .card .btn{font-size:16px;padding:12px 0}
 .call{font-size:16px}
 .card .top{padding:28px 24px 14px}
+.spd{font-size:28px;margin:4px 0 8px}.spd small{font-size:15px}
+.lbl{margin-top:16px}.then{margin:6px 0 14px}
+.card hr{margin:12px 0}
+.full{margin-top:6px}
+.ben{margin-top:18px;gap:16px}
+.det{margin:18px 24px 16px}
