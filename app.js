@@ -20,7 +20,7 @@ const PLANS=[
   PLANS.push({k,i:ic,t:tv?'tv':undefined,p:Math.round(p),then:Math.round(p*1.4),s,m,after:af,rec:0,top:top++,
    ben:tv?[B('L1 Max','Lo mejor del fútbol nacional','L'),B('Universal','Incluido en Claro Video','U'),B('TV+',(80+s/20|0)+' canales','C')]:[B('Universal','Incluido en Claro Video','U'),B('Claro Video','Disfruta tus películas y series favoritas','C'),B('Claro Club','Descuentos, sorteos, cupones y más','C')]});}
 })();
-PLANS.length=26;PLANS.push({addon:1,a1:'MIMARCA',a2:'Fútbol Max',top:97,p:0},{addon:1,a1:'MIMARCA',a2:'Paquete Universal',top:98,p:0});
+PLANS.length=26;PLANS.forEach(p=>{if(p.t&&p.ben.length<5)p.ben.push(B('Claro Video','Disfruta tus películas y series favoritas','C'),B('Claro Club','Descuentos, sorteos, cupones y más','C'))});PLANS.push({addon:1,a1:'MIMARCA',a2:'Fútbol Max',top:97,p:0},{addon:1,a1:'MIMARCA',a2:'Paquete Universal',top:98,p:0});
 const $=s=>document.querySelector(s);
 let shown=8,F={tipo:[],vel:[],camp:['full'],marca:[]},maxP=339;
 const IC={'🌐':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>','📺':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'};
@@ -40,8 +40,8 @@ function card(p){
    <div class="spd">${p.s} MBPS<small> x ${p.m} MESES</small></div>
    <div class="after">Luego ${p.after} Mbps</div>
    <div class="full"><span>${p.s} Mbps con <b>Full</b> <b class="r">Claro</b></span><i>ⓘ</i></div></div>
-  <ul class="ben">${p.ben.map(b=>`<li><span class="ico i${b.c}">${LG[b.c](b)}</span><div><b>${b.n}</b><small>${b.d}</small></div></li>`).join('')}</ul>
-  <a class="det" href="#" data-det>Ver detalle del plan <i>⌄</i></a><div class="detbody" hidden><b>Velocidad de Internet</b><span>Hasta ${p.after}Mbps</span>${p.t?`<b>2 Decos incluidos</b><span>Incluye 1 gratis</span><b>${p.k.replace("Fibra Óptica + ","MiMarca ")}</b><span>${(p.ben.find(x=>x.n.startsWith("TV"))||{d:"105 canales"}).d.toLowerCase()}</span>`:""}</div>
+  <ul class="ben">${p.ben.slice(0,3).map(b=>`<li><span class="ico i${b.c}">${LG[b.c](b)}</span><div><b>${b.n}</b><small>${b.d}</small></div></li>`).join('')}</ul>
+  <a class="det" href="#" data-det>Ver detalle del plan <i>⌄</i></a><div class="detbody" hidden><b>Velocidad de Internet</b><span>Hasta ${p.after}Mbps</span>${p.ben.slice(3).map(x=>`<b>${x.n}</b><span>${x.d}</span>`).join("")}${p.t?`<b>2 Decos incluidos</b><span>Incluye 1 gratis</span><b>${p.k.replace("Fibra Óptica + ","MiMarca ")}</b><span>${(p.ben.find(x=>x.n.startsWith("TV"))||{d:"105 canales"}).d.toLowerCase()}</span>`:""}</div>
   <button class="btn">Elegir Plan</button>
   <a class="call" href="#">Te llamamos</a></article>`;
 }
