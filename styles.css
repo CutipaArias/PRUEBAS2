@@ -158,3 +158,7 @@ h1{font-size:36px;margin:50px 0 46px}
 .card.addon .btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none;margin:auto 0 24px;padding:9px 40px;font-size:15px}
 @media(max-width:1000px){.foot .cols{grid-template-columns:1fr 1fr;padding-left:20px;padding-right:20px}.foot .soc{flex-wrap:wrap}.legal .lg{flex-direction:column;align-items:flex-start}.legal nav{text-align:left}}
 .card.addon{align-self:start;min-height:180px}.top-link{margin:34px 0 20px}
+.foot a:hover,.legal a:hover{color:#fff}.menu a:hover,.topbar a:hover{color:var(--red)}
+.card{transition:box-shadow .2s,transform .2s}.card:not(.addon):hover{box-shadow:0 10px 26px rgba(0,0,0,.14);transform:translateY(-2px)}
+.det:hover,.call:hover{opacity:.8}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}

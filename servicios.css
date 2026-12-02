@@ -54,3 +54,5 @@
  .topbar a.on+a{display:none!important}.topbar .more2,.topbar .pais{display:none}
  .topbar a.info{font-size:12px;padding:0 10px}.m2{display:none}.reg{margin-bottom:0}}
 @media(max-width:1180px){.art{display:none}}
+.opt{transition:box-shadow .2s,transform .2s}.opt:hover{box-shadow:0 10px 26px rgba(0,0,0,.18);transform:translateY(-3px)}
+.band .btn:hover{opacity:.9}
