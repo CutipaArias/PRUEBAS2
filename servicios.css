@@ -48,3 +48,8 @@
 .art{left:34%;width:250px;bottom:-4px}
 .opts{padding:0 20px}
 @media(max-width:900px){.opts{padding:0}}
+@media(max-width:1000px){.opts{grid-template-columns:repeat(2,1fr);gap:20px;padding:0}.opt:last-child{grid-column:auto}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.opt{min-height:0}.hero-t h1{font-size:32px}
+ .topbar a.on{display:block!important;box-shadow:inset 0 4px 0 #ffd100;padding:0 20px}
+ .topbar a.on+a{display:none!important}.topbar .more2,.topbar .pais{display:none}
+ .topbar a.info{font-size:12px;padding:0 10px}.m2{display:none}.reg{margin-bottom:0}}
