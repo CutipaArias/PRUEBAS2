@@ -60,6 +60,9 @@ $('#pr').oninput=e=>{$('#pto').value=(+e.target.value).toFixed(2);$('#pmaxl').te
 $('#clear').onclick=e=>{e.preventDefault();document.querySelectorAll('#panel input[type=checkbox]').forEach(x=>x.checked=false);$('#pr').value=339;$('#pr').oninput({target:$('#pr')})};
 $('#apply').onclick=()=>{F={tipo:[],vel:[],camp:[],marca:[]};document.querySelectorAll('#panel input[type=checkbox]:checked').forEach(x=>F[x.dataset.k].push(x.value));maxP=+$('#pr').value;shown=8;open(false);render()};
 $('#grid').onclick=e=>{const a=e.target.closest('[data-det]');if(!a)return;e.preventDefault();const d=a.nextElementSibling;d.hidden=!d.hidden;a.classList.toggle('openn',!d.hidden)};
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.card .btn');if(!b)return;
+  const c=document.querySelector('.cart i');c.textContent=+c.textContent+1;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),250);
+  b.classList.add('added');b.textContent='Agregado ✓';setTimeout(()=>{b.classList.remove('added');b.textContent='Elegir Plan'},1500)});
 $('#sort').onchange=render;
 $('#more').onclick=()=>{shown+=4;render()};
 document.querySelectorAll('#panel input[type=checkbox]').forEach(x=>{
