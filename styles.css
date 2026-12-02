@@ -162,3 +162,15 @@ h1{font-size:36px;margin:50px 0 46px}
 .card{transition:box-shadow .2s,transform .2s}.card:not(.addon):hover{box-shadow:0 10px 26px rgba(0,0,0,.14);transform:translateY(-2px)}
 .det:hover,.call:hover{opacity:.8}
 a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+:root{--teal:#0097a9;--ink:#3c3c3c}
+.kind{font-size:16px;font-weight:500;color:#3c3c3c}
+.card .price{font-size:32px;color:#3c3c3c;margin-top:6px}
+.then{font-size:14px;font-weight:500;color:#6c6c6c;min-height:22px}
+.lbl,.after{font-size:14px;font-weight:500;color:#6c6c6c}
+.spd{font-size:24px;color:#3c3c3c}
+.full{font-size:15px;padding:13px 10px}
+.ben{gap:14px}.ben b{font-size:14px;font-weight:500;color:#3c3c3c}.ben small{font-size:12px;color:#6c6c6c}
+.det{font-size:14px;font-weight:500}
+.card .btn{font-size:16px;padding:12px 0}
+.call{font-size:16px}
+.card .top{padding:28px 24px 14px}
