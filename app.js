@@ -8,6 +8,10 @@ const PLANS=[
  {k:'Fibra Óptica + TV Estándar Pro',i:'📺',t:'tv',p:109,then:170,s:1000,m:12,after:600,rec:1,top:2,ben:[B('L1 Max','Lo mejor del fútbol nacional','L'),B('Universal','Incluido en Claro Video','U'),B('TV+','105 canales','C')]},
  {k:'Fibra Óptica + TV Estándar Pro',i:'📺',t:'tv',p:125,then:185,s:1000,m:6,after:850,rec:0,top:6,ben:[B('L1 Max','Lo mejor del fútbol nacional','L'),B('Universal','Incluido en Claro Video','U'),B('TV+','105 canales','C')]},
  {k:'Fibra Óptica + TV Superior Pro',i:'📺',t:'tv',p:139,then:210,s:1000,m:6,after:600,rec:0,top:8,ben:[B('L1 Max','Lo mejor del fútbol nacional','L'),B('HBO','Con acceso HBO Max','H'),B('Universal','Incluido en Claro Video','U')]},
+ {k:'Internet Fibra Óptica',i:'🌐',p:59,then:79,s:300,m:6,after:200,rec:0,top:9,ben:[B('Universal','Incluido en Claro Video','U'),B('Claro Club','Descuentos, sorteos, cupones y más','C')]},
+ {k:'Internet Fibra Óptica',i:'🌐',p:89,then:115,s:1000,m:12,after:700,rec:0,top:10,ben:[B('Universal','Incluido en Claro Video','U'),B('Claro Video','Disfruta tus películas y series favoritas','C'),B('Claro Club','Descuentos, sorteos, cupones y más','C')]},
+ {k:'Fibra Óptica + TV Básico',i:'📺',t:'tv',p:99,then:140,s:400,m:6,after:300,rec:0,top:11,ben:[B('Universal','Incluido en Claro Video','U'),B('TV+','80 canales','C')]},
+ {k:'Fibra Óptica + TV Superior Pro',i:'📺',t:'tv',p:149,then:225,s:1000,m:12,after:850,rec:0,top:12,ben:[B('L1 Max','Lo mejor del fútbol nacional','L'),B('HBO','Con acceso HBO Max','H'),B('TV+','135 canales','C')]},
 ];
 const $=s=>document.querySelector(s);
 let shown=8,F={tipo:[],vel:[],camp:[]},maxP=339;
@@ -23,7 +27,7 @@ function card(p){
    <div class="after">Luego ${p.after} Mbps</div>
    <div class="full"><span>${p.s} Mbps con <b>Full</b> <b class="r">Claro</b></span><i>ⓘ</i></div></div>
   <ul class="ben">${p.ben.map(b=>`<li><span class="ico" style="background:${COL[b.c]}"></span><div><b>${b.n}</b><small>${b.d}</small></div></li>`).join('')}</ul>
-  <a class="det" href="#">Ver detalle del plan <i>⌄</i></a>
+  <a class="det" href="#" data-det>Ver detalle del plan <i>⌄</i></a><div class="detbody" hidden><b>Velocidad de Internet</b><span>Hasta ${p.after}Mbps</span></div>
   <button class="btn">Elegir Plan</button>
   <a class="call" href="#">Te llamamos</a></article>`;
 }
@@ -33,7 +37,7 @@ function render(){
   if(s==='asc')l.sort((a,b)=>a.p-b.p);
   if(s==='desc')l.sort((a,b)=>b.p-a.p);
   if(s==='top')l.sort((a,b)=>a.top-b.top);
-  $('#n').textContent=l.length*3.5|0;
+  $('#n').textContent=Math.round(l.length*28/PLANS.length);
   $('#grid').innerHTML=l.slice(0,shown).map(card).join('');
   $('#more').parentElement.style.display=shown>=l.length?'none':'';
   const c=F.tipo.length+F.vel.length+F.camp.length+(maxP<339?1:0);$('#fcount').textContent=c||1;$('#fa').textContent=c;
@@ -43,6 +47,7 @@ $('#filtBtn').onclick=()=>open(true);$('#closeF').onclick=()=>open(false);$('#sc
 $('#pr').oninput=e=>{$('#pto').value=(+e.target.value).toFixed(2);$('#pmaxl').textContent=(+e.target.value).toFixed(2)};
 $('#clear').onclick=e=>{e.preventDefault();document.querySelectorAll('#panel input[type=checkbox]').forEach(x=>x.checked=false);$('#pr').value=339;$('#pr').oninput({target:$('#pr')})};
 $('#apply').onclick=()=>{F={tipo:[],vel:[],camp:[]};document.querySelectorAll('#panel input[type=checkbox]:checked').forEach(x=>F[x.dataset.k].push(x.value));maxP=+$('#pr').value;shown=8;open(false);render()};
+$('#grid').onclick=e=>{const a=e.target.closest('[data-det]');if(!a)return;e.preventDefault();const d=a.nextElementSibling;d.hidden=!d.hidden;a.classList.toggle('openn',!d.hidden)};
 $('#sort').onchange=render;
 $('#more').onclick=()=>{shown+=4;render()};
 render();
